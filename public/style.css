@@ -1,0 +1,315 @@
+:root {
+  --saffron: #ff9933;
+  --white-band: #ffffff;
+  --green: #138808;
+  --navy: #000080;
+  --maroon: #6b0f1a;
+  --maroon-dark: #4a0a12;
+  --bg: #f7f3ec;
+  --card: rgba(255, 255, 255, 0.96);
+  --text: #1c1c1c;
+  --muted: #5a5a5a;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); }
+
+body { min-height: 100vh; position: relative; background: #fff; }
+
+/* Indian national flag tricolor background with shining effect */
+.tricolor-bg .flag-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    var(--saffron) 0%, var(--saffron) 33.33%,
+    var(--white-band) 33.33%, var(--white-band) 66.66%,
+    var(--green) 66.66%, var(--green) 100%
+  );
+}
+/* Ashoka chakra hint in the white band */
+.tricolor-bg .flag-bg::before {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 220px; height: 220px; transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 6px solid var(--navy);
+  background:
+    repeating-conic-gradient(from 0deg, var(--navy) 0deg 4deg, transparent 4deg 15deg);
+  opacity: .18;
+  animation: chakraSpin 60s linear infinite;
+}
+/* Sweeping shine */
+.tricolor-bg .flag-bg .shine {
+  position: absolute; inset: 0;
+  background: linear-gradient(110deg,
+    transparent 30%,
+    rgba(255,255,255,0.55) 48%,
+    rgba(255,255,255,0.85) 50%,
+    rgba(255,255,255,0.55) 52%,
+    transparent 70%);
+  background-size: 250% 100%;
+  mix-blend-mode: overlay;
+  animation: flagShine 5s ease-in-out infinite;
+}
+@keyframes flagShine {
+  0%, 100% { background-position: -120% 0; opacity: .55; }
+  50%      { background-position:  120% 0; opacity: 1; }
+}
+@keyframes chakraSpin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+.topbar h1 { font-size: 20px; margin: 0; letter-spacing: 0.5px; }
+.logo-sm { width: 36px; height: 36px; border-radius: 50%; background: #fff; padding: 2px; }
+
+main { padding: 24px 16px; max-width: 920px; margin: 0 auto; }
+
+.tabs { display: flex; gap: 10px; margin-bottom: 16px; justify-content: center; flex-wrap: wrap; }
+.tab-btn {
+  padding: 12px 22px; border-radius: 12px; border: 2px solid var(--saffron);
+  background: rgba(255, 255, 255, 0.95); color: var(--maroon); font-weight: 700; font-size: 15px;
+  cursor: pointer; transition: all .2s; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.tab-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--saffron), var(--green));
+  color: #fff; border-color: #fff;
+  box-shadow: 0 0 18px rgba(255, 153, 51, 0.7);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  margin-bottom: 18px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.section-title { color: var(--maroon); margin-top: 0; }
+
+.login-wrap { min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.login-card { width: 100%; max-width: 380px; text-align: center; }
+.login-card .big-logo { width: 96px; height: 96px; margin: 0 auto 12px; display: block; }
+.login-card h2 { margin: 6px 0 4px; color: var(--maroon); }
+.login-card p.sub { color: var(--muted); margin-top: 0; }
+
+label { display: block; font-weight: 600; margin: 12px 0 6px; text-align: left; color: var(--maroon); }
+input[type=text], input[type=tel], input[type=url], input[type=number], input[type=file], input[type=search], textarea, select {
+  width: 100%; padding: 11px 12px;
+  border: 1px solid #d6cfc2; border-radius: 10px;
+  font-size: 15px; background: #fff; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(107,15,26,0.15); }
+textarea { min-height: 80px; resize: vertical; }
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+
+.qr-preview { margin-top: 10px; padding: 10px; border: 1px dashed var(--saffron); border-radius: 10px; text-align: center; background: #fff; }
+.qr-preview img { max-width: 200px; max-height: 200px; border-radius: 6px; }
+
+.btn {
+  display: inline-block; padding: 11px 18px; border-radius: 10px; border: none;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  text-decoration: none; text-align: center;
+  transition: transform .05s, box-shadow .15s, background .15s;
+}
+.btn.primary { background: var(--maroon); color: #fff; }
+.btn.primary:hover { background: var(--maroon-dark); }
+.btn.ghost { background: #efe7d8; color: var(--maroon); }
+.btn.danger { background: #b91c1c; color: #fff; }
+.btn.block { display: block; width: 100%; margin-top: 12px; }
+.btn:active { transform: translateY(1px); }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.error { color: #b91c1c; margin-top: 10px; min-height: 18px; font-weight: 600; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Search row */
+.search-row {
+  display: flex; gap: 8px; margin: 12px 0 10px; align-items: center; flex-wrap: wrap;
+}
+.search-row input { flex: 1 1 240px; }
+.search-row .btn { padding: 10px 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.person {
+  background: #fffaf0;
+  border: 1px solid #ece4d3;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.person-number {
+  position: absolute; right: 12px; top: 12px;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--saffron), #fff 48%, var(--green));
+  color: var(--maroon); font-weight: 900; border: 2px solid var(--green);
+  box-shadow: 0 0 0 3px #fff, 0 0 14px rgba(255,153,51,.75);
+  z-index: 2;
+}
+.photo-frame {
+  min-height: 138px;
+  margin: 2px 54px 12px 0;
+  border-radius: 24px;
+  background: #fff;
+  border: 4px solid var(--saffron);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--green), 0 8px 22px rgba(0,0,0,.12);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.photo-frame img { width: 100%; height: 138px; object-fit: cover; display: block; }
+.photo-empty { color: var(--muted); font-weight: 700; }
+.person-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.person-head h3 { margin: 0 0 8px; color: var(--maroon); flex: 1; min-width: 0; word-break: break-word; padding-right: 46px; }
+
+/* QR box with shiny tricolor border */
+.qr-wrap {
+  margin: 12px auto; padding: 8px;
+  background: #fff;
+  border-radius: 14px;
+  position: relative;
+  box-shadow:
+    0 0 0 3px var(--saffron),
+    0 0 0 6px #fff,
+    0 0 0 9px var(--green),
+    0 0 22px rgba(19, 136, 8, 0.55);
+  animation: qrShine 3s ease-in-out infinite;
+  max-width: 240px;
+  display: flex; align-items: center; justify-content: center;
+}
+.qr-wrap a { display: block; line-height: 0; }
+.qr-wrap canvas { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+@keyframes qrShine {
+  0%, 100% { box-shadow: 0 0 0 3px var(--saffron), 0 0 0 6px #fff, 0 0 0 9px var(--green), 0 0 18px rgba(19,136,8,0.55); }
+  50%      { box-shadow: 0 0 0 3px var(--saffron), 0 0 0 6px #fff, 0 0 0 9px var(--green), 0 0 30px rgba(255,153,51,0.95); }
+}
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.actions .btn { flex: 1; min-width: 70px; padding: 9px 10px; font-size: 14px; }
+
+/* Sync button */
+.sync-btn {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50;
+  background: linear-gradient(135deg, var(--green), #0a6c05);
+  color: #fff; border: none; padding: 12px 18px;
+  border-radius: 999px; font-weight: 700; font-size: 15px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 22px rgba(19, 136, 8, 0.55);
+  animation: pulseGreen 2s ease-in-out infinite;
+}
+.sync-btn:hover { transform: translateY(-2px); }
+.sync-btn .svg-sync { width: 18px; height: 18px; }
+.sync-btn.syncing .svg-sync { animation: spin 1s linear infinite; }
+.sync-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: #bbf7d0; box-shadow: 0 0 8px #86efac; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulseGreen {
+  0%, 100% { box-shadow: 0 8px 22px rgba(19, 136, 8, 0.55); }
+  50% { box-shadow: 0 8px 30px rgba(19, 136, 8, 0.95); }
+}
+.sync-toast {
+  position: fixed; right: 18px; bottom: 78px; z-index: 51;
+  background: var(--green); color: #fff; padding: 10px 14px;
+  border-radius: 10px; font-weight: 600; opacity: 0; transform: translateY(8px);
+  transition: opacity .2s, transform .2s;
+}
+.sync-toast.show { opacity: 1; transform: translateY(0); }
+
+/* Profile + view pages */
+.profile-body { color: #fff; }
+.profile-main { padding: 24px 16px; max-width: 620px; margin: 0 auto; }
+.profile-card {
+  background: var(--card); color: var(--text);
+  border-radius: 16px; padding: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  border: 3px solid var(--saffron);
+  position: relative;
+}
+.profile-card::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 16px; pointer-events: none;
+  box-shadow: 0 0 0 3px var(--green);
+}
+.profile-logo { width: 64px; height: 64px; display: block; margin: 0 auto 8px; }
+.profile-photo {
+  width: 110px; height: 110px; display: block; margin: 0 auto 8px;
+  border-radius: 50%; object-fit: cover;
+  border: 4px solid var(--saffron);
+  box-shadow: 0 0 18px rgba(255,153,51,0.7), 0 0 0 6px #fff, 0 0 0 9px var(--green);
+}
+.profile-name { text-align: center; color: var(--maroon); margin: 6px 0 14px; }
+.rows { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; justify-content: space-between; padding: 8px 10px; background: #fff; border-radius: 8px; border: 1px solid #ece4d3; gap: 10px; }
+.row span { color: var(--muted); font-weight: 600; }
+.row b { text-align: right; word-break: break-word; }
+.map-frame {
+  width: 100%; height: 260px; border: 0; border-radius: 10px;
+  margin-top: 14px; box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+.location-btn {
+  margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(135deg, #1e88e5, #1565c0); color: #fff;
+  padding: 14px; border-radius: 12px; text-decoration: none; font-weight: 700;
+  box-shadow: 0 6px 18px rgba(21,101,192,0.4);
+}
+.location-btn:hover { filter: brightness(1.05); }
+
+.view-btn {
+  background: linear-gradient(135deg, var(--saffron), var(--green));
+  font-size: 18px; padding: 14px; letter-spacing: .5px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+}
+
+
+/* Center delete confirmation with Indian flag animation */
+.delete-modal {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(0,0,0,.42);
+  animation: modalFade .18s ease-out;
+}
+.delete-modal.closing { animation: modalFadeOut .18s ease-in forwards; }
+.delete-box {
+  position: relative; overflow: hidden; width: min(420px, 100%);
+  border-radius: 20px; padding: 24px; text-align: center;
+  color: var(--text);
+  background: linear-gradient(to bottom, var(--saffron) 0 31%, #fff 31% 69%, var(--green) 69% 100%);
+  border: 4px solid #fff;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45), 0 0 0 3px var(--green);
+  animation: modalPop .22s ease-out;
+}
+.delete-box .shine {
+  position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.85) 50%, transparent 75%);
+  transform: translateX(-120%); animation: deleteShine 2.6s ease-in-out infinite;
+}
+.delete-box h3, .delete-box p, .delete-actions, .chakra-small { position: relative; z-index: 1; }
+.delete-box h3 { margin: 8px 0 6px; color: var(--maroon); font-size: 24px; }
+.delete-box p { margin: 0 0 18px; color: #222; }
+.chakra-small {
+  width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 50%;
+  border: 3px solid var(--navy);
+  background: repeating-conic-gradient(from 0deg, var(--navy) 0deg 5deg, transparent 5deg 15deg);
+  opacity: .75; animation: chakraSpinSmall 9s linear infinite;
+}
+.delete-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.delete-actions .btn { min-width: 120px; }
+@keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalFadeOut { to { opacity: 0; } }
+@keyframes modalPop { from { transform: scale(.92) translateY(10px); opacity: .4; } to { transform: scale(1) translateY(0); opacity: 1; } }
+@keyframes deleteShine { 0%, 100% { transform: translateX(-120%); } 55% { transform: translateX(120%); } }
+@keyframes chakraSpinSmall { to { transform: rotate(360deg); } }

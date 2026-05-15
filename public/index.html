@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AP Police Portal — Login</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body class="tricolor-bg">
+  <div class="flag-bg" aria-hidden="true"><span class="shine"></span></div>
+
+  <header class="topbar">
+    <img src="/logo.png" alt="AP Police" class="logo-sm" />
+    <h1>AP Police Portal</h1>
+  </header>
+
+  <div class="login-wrap">
+    <div class="card login-card">
+      <img src="/logo.png" alt="AP Police" class="big-logo" />
+      <h2>AP Police Portal</h2>
+      <p class="sub">Old Guntur A.P station login</p>
+      <form id="loginForm">
+        <label for="stationCode">Station Code</label>
+        <input id="stationCode" type="text" autocomplete="off" value="Old Guntur A.P" required />
+        <button class="btn primary block" type="submit">Login</button>
+        <div class="error" id="err"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+  <script>PolicePortal.initLogin();</script>
+</body>
+</html>

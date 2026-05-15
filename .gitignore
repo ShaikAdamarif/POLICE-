@@ -1,0 +1,6 @@
+node_modules/
+portal.db
+portal.db-journal
+portal.db-wal
+portal.db-shm
+.DS_Store
